@@ -1,0 +1,534 @@
+/* =============================================================================
+   Inventario oficina — hoja de estilos
+   Secciones: Reset · Tokens · Base · Header · Main/Panel · Lista · Footer · MQ
+   ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+   1. Reset mínimo
+   ----------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* -----------------------------------------------------------------------------
+   2. Tokens (tema: oscuro azul-violeta)
+   ----------------------------------------------------------------------------- */
+:root {
+  --bg-deep: #070a0f;
+  --bg-mid: #0e141c;
+  --surface: #121a26;
+  --surface-2: #1a2436;
+  --border: rgba(120, 160, 220, 0.14);
+  --border-strong: rgba(100, 180, 255, 0.28);
+  --text: #eef3fb;
+  --text-soft: #b8c5da;
+  --muted: #7a8aa3;
+  --accent: #5eb3ff;
+  --accent-bright: #8ecfff;
+  --accent-glow: rgba(94, 179, 255, 0.35);
+  --accent-fill: rgba(94, 179, 255, 0.12);
+  --accent-fill-hover: rgba(94, 179, 255, 0.22);
+  --success: #5ee4a8;
+  --danger-bg: rgba(255, 92, 114, 0.12);
+  --danger-border: rgba(255, 120, 140, 0.45);
+  --danger-text: #ffc9d0;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 9px;
+  --shadow-panel: 0 4px 0 rgba(255, 255, 255, 0.03) inset,
+    0 24px 56px -12px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-card-hover: 0 12px 28px -8px rgba(0, 0, 0, 0.45),
+    0 0 24px -6px var(--accent-glow);
+  --font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* -----------------------------------------------------------------------------
+   3. Base
+   ----------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--text);
+  line-height: 1.55;
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse 100% 80% at 50% -30%, rgba(80, 140, 255, 0.22) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 100% 20%, rgba(180, 100, 255, 0.08) 0%, transparent 45%),
+    radial-gradient(ellipse 50% 40% at 0% 80%, rgba(40, 200, 180, 0.06) 0%, transparent 40%),
+    linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 100%);
+  background-attachment: fixed;
+}
+
+/* -----------------------------------------------------------------------------
+   4. Cabecera
+   ----------------------------------------------------------------------------- */
+.header {
+  position: relative;
+  padding: 2.25rem 1.5rem 1.75rem;
+  overflow: hidden;
+}
+
+.header__bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(26, 36, 54, 0.85) 0%,
+    rgba(18, 26, 40, 0.65) 50%,
+    rgba(22, 32, 48, 0.75) 100%
+  );
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+}
+
+.header__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+.header__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.header__brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.15rem;
+}
+
+.header__logo {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--accent-fill-hover), rgba(30, 45, 70, 0.9));
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.header__logo::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: 15px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.header__title {
+  margin: 0;
+  font-size: clamp(1.55rem, 4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  background: linear-gradient(120deg, var(--text) 0%, var(--text-soft) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.header__subtitle {
+  margin: 0.45rem 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+/* -----------------------------------------------------------------------------
+   5. Contenedor principal y panel
+   ----------------------------------------------------------------------------- */
+.main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem 2.5rem;
+}
+
+.panel {
+  position: relative;
+  background: linear-gradient(165deg, var(--surface-2) 0%, var(--surface) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.65;
+}
+
+.panel__head {
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.panel__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.panel__hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.panel__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.status {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+}
+
+.status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 10px rgba(94, 228, 168, 0.7);
+  animation: pulse 2s var(--ease-out) infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(0.92);
+  }
+}
+
+.btn {
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(180deg, var(--accent-fill-hover), var(--accent-fill));
+  color: var(--accent-bright);
+  padding: 0.52rem 1.15rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-family: inherit;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s var(--ease-out), box-shadow 0.2s, background 0.2s,
+    border-color 0.2s;
+}
+
+.btn:hover {
+  background: linear-gradient(180deg, rgba(94, 179, 255, 0.28), var(--accent-fill));
+  border-color: rgba(142, 207, 255, 0.55);
+  box-shadow: 0 4px 20px rgba(94, 179, 255, 0.2);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* -----------------------------------------------------------------------------
+   6. Errores
+   ----------------------------------------------------------------------------- */
+.error {
+  margin: 0 1.5rem 1rem;
+  padding: 0.85rem 1.05rem;
+  border-radius: var(--radius-sm);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.error--hidden {
+  display: none;
+}
+
+/* -----------------------------------------------------------------------------
+   7. Lista y tarjetas
+   ----------------------------------------------------------------------------- */
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 1rem 1.5rem 1.5rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.65rem 1.1rem;
+  align-items: start;
+  padding: 1.05rem 1.15rem 1rem;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.12) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s, border-color 0.2s;
+  animation: cardIn 0.45s var(--ease-out) backwards;
+}
+
+.card:nth-child(1) {
+  animation-delay: 0.03s;
+}
+.card:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.card:nth-child(3) {
+  animation-delay: 0.09s;
+}
+.card:nth-child(4) {
+  animation-delay: 0.12s;
+}
+.card:nth-child(5) {
+  animation-delay: 0.15s;
+}
+.card:nth-child(n + 6) {
+  animation-delay: 0.18s;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--accent-bright), var(--accent));
+  border-radius: 4px 0 0 4px;
+  opacity: 0.85;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(142, 207, 255, 0.22);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card__id {
+  align-self: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--accent-bright);
+  text-transform: uppercase;
+  opacity: 0.95;
+}
+
+.card__body {
+  min-width: 0;
+}
+
+.card__nombre {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.card__meta {
+  margin: 0.28rem 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.card__meta::before {
+  content: "◆";
+  font-size: 0.5rem;
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+.card__precio {
+  align-self: center;
+  padding: 0.35rem 0.65rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--success);
+  white-space: nowrap;
+  background: rgba(94, 228, 168, 0.1);
+  border: 1px solid rgba(94, 228, 168, 0.25);
+  border-radius: 999px;
+}
+
+.card__stock {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed rgba(120, 160, 220, 0.2);
+  font-size: 0.78rem;
+  color: var(--text-soft);
+}
+
+.card__stock::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: 0.6;
+}
+
+/* -----------------------------------------------------------------------------
+   8. Pie
+   ----------------------------------------------------------------------------- */
+.footer {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 1.5rem 2.25rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.footer code {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--border);
+  color: var(--accent-bright);
+  font-size: 0.78rem;
+}
+
+/* -----------------------------------------------------------------------------
+   9. Media queries
+   ----------------------------------------------------------------------------- */
+@media (max-width: 560px) {
+  .header {
+    padding: 1.75rem 1.1rem 1.35rem;
+  }
+
+  .header__logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .header__logo::before {
+    margin: 12px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .main {
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  .panel__head,
+  .panel__row {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+
+  .lista {
+    padding: 0.85rem 1.1rem 1.25rem;
+  }
+
+  .error {
+    margin-left: 1.1rem;
+    margin-right: 1.1rem;
+  }
+
+  .card {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .card__id {
+    justify-self: start;
+  }
+
+  .card__precio {
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .status::before {
+    animation: none;
+  }
+}
